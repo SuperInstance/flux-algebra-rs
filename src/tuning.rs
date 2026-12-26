@@ -86,6 +86,7 @@ mod tests {
     }
 
     #[test]
+    #[allow(clippy::needless_range_loop)]
     fn test_et_uses_geometric_ratios() {
         // Regression for a genuine math bug: equal temperament requires each
         // semitone to be the n-th root of 2, so interval[i] == 2^(i/n). The

@@ -27,7 +27,7 @@ search.
   frequency / cents helpers (including MIDI → Hz and cents deviation).
 - **Voice-leading combinatorics** — minimal-distance voice leading via
   matching voices to notes in order of pitch, which is exact for any size. Motion is counted on a line, not around the octave.
-- **Minimal, dependencies** — only `serde` and `thiserror`.
+- **Minimal, dependencies** — only `serde`.
 
 ## Quick Start
 
