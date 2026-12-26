@@ -18,13 +18,13 @@ impl Triad {
     }
     pub fn third(&self) -> u8 {
         if self.major {
-            (self.root + 4) % 12
+            (self.root % 12 + 4) % 12
         } else {
-            (self.root + 3) % 12
+            (self.root % 12 + 3) % 12
         }
     }
     pub fn fifth(&self) -> u8 {
-        (self.root + 7) % 12
+        (self.root % 12 + 7) % 12
     }
     pub fn pcs(&self) -> [u8; 3] {
         [self.root, self.third(), self.fifth()]
@@ -51,17 +51,17 @@ impl PlrGroup {
     /// (shares A, C).
     pub fn l(t: Triad) -> Triad {
         if t.major {
-            Triad::minor((t.root as i8 + 4).rem_euclid(12) as u8)
+            Triad::minor(((t.root % 12) as i8 + 4).rem_euclid(12) as u8)
         } else {
-            Triad::major((t.root as i8 - 4).rem_euclid(12) as u8)
+            Triad::major(((t.root % 12) as i8 - 4).rem_euclid(12) as u8)
         }
     }
     /// Relative: move to relative major/minor.
     pub fn r(t: Triad) -> Triad {
         if t.major {
-            Triad::minor((t.root as i8 + 9).rem_euclid(12) as u8)
+            Triad::minor(((t.root % 12) as i8 + 9).rem_euclid(12) as u8)
         } else {
-            Triad::major((t.root as i8 + 3).rem_euclid(12) as u8)
+            Triad::major(((t.root % 12) as i8 + 3).rem_euclid(12) as u8)
         }
     }
     /// Compose operations left-to-right.

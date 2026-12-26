@@ -26,8 +26,8 @@ search.
 - **`TuningField`** — equal temperament, 5-limit just intonation, and
   frequency / cents helpers (including MIDI → Hz and cents deviation).
 - **Voice-leading combinatorics** — minimal-distance voice leading via
-  exhaustive search (≤ 6 voices) or a greedy nearest-neighbour heuristic (> 6).
-- **Minimal, audited dependencies** — only `serde` and `thiserror`.
+  matching voices to notes in order of pitch, which is exact for any size. Motion is counted on a line, not around the octave.
+- **Minimal, dependencies** — only `serde`.
 
 ## Quick Start
 
@@ -86,22 +86,19 @@ PlrGroup::hexatonic_cycle(triad)    // 6-triad PL hexatonic cycle
 
 TuningField::equal_temperament(n)   // n equal divisions of the octave (2^(i/n))
 TuningField::just_intonation()      // 5-limit just major-scale ratios
-field.frequency(degree)             // Hz for a scale degree (wraps mod n)
+field.frequency(degree)             // Hz for a scale degree (n degrees up is one octave)
 field.frequency_of_midi(midi)       // standard 12-TET Hz for a MIDI note (A4 = base)
 field.cents(ratio)                  // cents value of an interval ratio
 field.cents_deviation(ratio)        // cents off the nearest 12-TET semitone
 
 voice_leading_distance(from, to)    // sum of absolute per-voice motion
-minimal_voice_leading(from, to)     // (permuted_to, distance); exact for n≤6, heuristic for n>6
+minimal_voice_leading(from, to)     // (permuted_to, distance); exact
 ```
 
-## Installation
+## Install
 
-This crate is not (yet) on crates.io. Use it from git:
-
-```toml
-[dependencies]
-flux-algebra = { git = "https://github.com/SuperInstance/flux-algebra-rs" }
+```bash
+cargo add flux-algebra
 ```
 
 Build from source:
@@ -115,14 +112,14 @@ cargo build
 ## Testing
 
 ```bash
-cargo test           # 21 unit tests + 8 integration tests + 1 compiled doctest
+cargo test
 cargo clippy --all-targets -- -D warnings
 cargo fmt --all -- --check
 ```
 
 Coverage spans ring arithmetic, PLR transformations and the PL hexatonic cycle,
 tropical semiring axioms, equal-temperament ratios and just-intonation cents,
-MIDI/cents helpers, and voice-leading search (exact and heuristic).
+MIDI/cents helpers, and voice leading, checked against a search of every arrangement.
 
 ## Related
 
@@ -132,6 +129,13 @@ The Rust port of the flux-algebra family:
 - [flux-algebra-c](https://github.com/SuperInstance/flux-algebra-c) — C99 port
 
 Part of the [SuperInstance OpenConstruct](https://github.com/SuperInstance) ecosystem.
+
+## Version history
+
+| Version | Released | Changes |
+|---|---|---|
+| 0.2.0 | see crates.io | Exact voice leading, octave-aware degrees, no panics on extreme input. See CHANGELOG.md |
+| 0.1.0 | see crates.io | First release |
 
 ## License
 
