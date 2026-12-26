@@ -1,5 +1,8 @@
 //! Tuning field: algebraic extensions for tuning systems.
 
+/// Largest number of divisions `equal_temperament` builds.
+pub const MAX_DIVISIONS: usize = 100_000;
+
 /// A tuning field representing rational intervals.
 #[derive(Debug, Clone)]
 pub struct TuningField {
@@ -19,15 +22,21 @@ impl TuningField {
     pub fn equal_temperament(n: usize) -> Self {
         Self {
             base_frequency: 440.0,
-            intervals: (0..n).map(|i| 2.0_f64.powf(i as f64 / n as f64)).collect(),
+            // no divisions, or absurdly many, give no scale
+            intervals: (0..if n <= MAX_DIVISIONS { n } else { 0 })
+                .map(|i| 2.0_f64.powf(i as f64 / n as f64))
+                .collect(),
         }
     }
+    /// Hz of a scale degree. Each full turn of the scale is one octave up.
+    /// NaN for a field without intervals.
     pub fn frequency(&self, degree: usize) -> f64 {
-        self.base_frequency
-            * self
-                .intervals
-                .get(degree % self.intervals.len())
-                .unwrap_or(&1.0)
+        let n = self.intervals.len();
+        if n == 0 {
+            return f64::NAN;
+        }
+        let octave = (degree / n).min(10_000) as f64;
+        self.base_frequency * self.intervals[degree % n] * octave.exp2()
     }
     /// Standard 12-TET frequency for a MIDI note number, using this field's
     /// base frequency as A4 (MIDI 69): `base * 2^((midi - 69) / 12)`.

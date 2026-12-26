@@ -18,43 +18,62 @@ impl HarmonicRing {
         Self::new(12)
     }
 
+    /// The modulus; 0 (possible through the field or deserialisation) means 12.
+    fn modulus(&self) -> u32 {
+        if self.n == 0 {
+            12
+        } else {
+            self.n
+        }
+    }
+    fn reduce(&self, x: i64) -> u32 {
+        x.rem_euclid(i64::from(self.modulus())) as u32
+    }
     /// Addition mod n (transposition).
     pub fn add(&self, a: i32, b: i32) -> u32 {
-        ((a + b).rem_euclid(self.n as i32)) as u32
+        self.reduce(i64::from(a) + i64::from(b))
     }
     /// Multiplication mod n.
     pub fn mul(&self, a: i32, b: i32) -> u32 {
-        ((a * b).rem_euclid(self.n as i32)) as u32
+        self.reduce(i64::from(a) * i64::from(b))
     }
     /// Additive inverse.
     pub fn neg(&self, a: i32) -> u32 {
-        ((-a).rem_euclid(self.n as i32)) as u32
+        self.reduce(-i64::from(a))
     }
     /// Subtraction mod n.
     pub fn sub(&self, a: i32, b: i32) -> u32 {
-        self.add(a, self.neg(b) as i32)
+        self.reduce(i64::from(a) - i64::from(b))
     }
     /// Check if element is a unit (has multiplicative inverse).
     pub fn is_unit(&self, a: i32) -> bool {
-        gcd(a.rem_euclid(self.n as i32) as u32, self.n) == 1
+        gcd(self.reduce(i64::from(a)), self.modulus()) == 1
     }
     /// Multiplicative inverse if it exists.
     pub fn inv(&self, a: i32) -> Option<u32> {
-        if !self.is_unit(a) {
-            return None;
+        // extended Euclid: s * a = r (mod n) throughout
+        let (mut r0, mut r1) = (i64::from(self.modulus()), i64::from(self.reduce(a.into())));
+        let (mut s0, mut s1) = (0i64, 1i64);
+        while r1 != 0 {
+            let q = r0 / r1;
+            (r0, r1) = (r1, r0 - q * r1);
+            (s0, s1) = (s1, s0 - q * s1);
         }
-        (1..self.n).find(|&x| self.mul(a, x as i32) == 1)
+        (r0 == 1).then(|| self.reduce(s0))
     }
     /// Transpose a pitch class sequence.
     pub fn transpose(&self, notes: &[u32], interval: i32) -> Vec<u32> {
         notes
             .iter()
-            .map(|&n| self.add(n as i32, interval))
+            .map(|&n| self.reduce(i64::from(n) + i64::from(interval)))
             .collect()
     }
     /// Invert a pitch class sequence around axis.
     pub fn invert(&self, notes: &[u32], axis: i32) -> Vec<u32> {
-        notes.iter().map(|&n| self.sub(axis, n as i32)).collect()
+        notes
+            .iter()
+            .map(|&n| self.reduce(i64::from(axis) - i64::from(n)))
+            .collect()
     }
 }
 

@@ -6,7 +6,12 @@ pub struct TropicalSemiring;
 impl TropicalSemiring {
     /// Tropical addition: min(a, b).
     pub fn add(a: f64, b: f64) -> f64 {
-        a.min(b)
+        // `f64::min` would drop a NaN
+        if a.is_nan() || b.is_nan() {
+            f64::NAN
+        } else {
+            a.min(b)
+        }
     }
     /// Tropical multiplication: a + b.
     pub fn mul(a: f64, b: f64) -> f64 {
@@ -14,7 +19,11 @@ impl TropicalSemiring {
     }
     /// Tropical power: a * n (scalar).
     pub fn pow(a: f64, n: u32) -> f64 {
-        a * n as f64
+        if n == 0 {
+            Self::one()
+        } else {
+            a * f64::from(n)
+        }
     }
     /// Tropical identity for addition: ∞.
     pub fn zero() -> f64 {
@@ -29,8 +38,8 @@ impl TropicalSemiring {
         coeffs
             .iter()
             .enumerate()
-            .map(|(i, &c)| c + i as f64 * x)
-            .fold(f64::INFINITY, |a, b| a.min(b))
+            .map(|(i, &c)| if i == 0 { c } else { c + i as f64 * x })
+            .fold(f64::INFINITY, Self::add)
     }
 }
 

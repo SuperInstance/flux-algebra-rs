@@ -10,7 +10,7 @@
 //! - [`TuningField`] — equal temperament, 5-limit just intonation, and
 //!   frequency / cents helpers.
 //! - voice-leading combinatorics ([`combinatorics`]) — minimal-distance voice
-//!   leading via exhaustive search (≤ 6 voices) or a greedy heuristic (> 6).
+//!   leading, exact for any number of voices.
 //!
 //! # Quick example
 //!
