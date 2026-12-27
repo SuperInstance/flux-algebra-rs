@@ -152,6 +152,11 @@ Part of the [SuperInstance OpenConstruct](https://github.com/SuperInstance) ecos
 | 0.2.0 | see crates.io | Exact voice leading, octave-aware degrees, no panics on extreme input. See CHANGELOG.md |
 | 0.1.0 | see crates.io | First release |
 
+## Related crates
+
+- [lau-harmonic-analysis](https://crates.io/crates/lau-harmonic-analysis) — Discrete signal processing: DFT/FFT, Fourier series, windows, Haar wavelet, periodograms, numerical Laplace and Z transforms
+- [ternary-tensor](https://crates.io/crates/ternary-tensor) — Tensor operations for ternary multi-dimensional arrays
+
 ## License
 
 MIT

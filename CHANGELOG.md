@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+Hardening release: version 0.2.0->0.2.1; README related-crates cross-links.
+
 ## 0.2.0
 
 - `equal_temperament` gives `2^(i/n)` (0.1.0 gave `2^i / n`).
