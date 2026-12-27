@@ -97,9 +97,12 @@ minimal_voice_leading(from, to)     // (permuted_to, distance); exact
 
 ## Install
 
-```bash
-cargo add flux-algebra
+```toml
+[dependencies]
+flux-algebra = "0.2"
 ```
+
+Or `cargo add flux-algebra`.
 
 Build from source:
 
@@ -108,6 +111,18 @@ git clone https://github.com/SuperInstance/flux-algebra-rs.git
 cd flux-algebra-rs
 cargo build
 ```
+
+## Examples
+
+```sh
+cargo run --example basic
+cargo run --release --example thor_proving_ground
+```
+
+`basic` walks the ring, PLR group, tropical semiring, tuning fields, and
+voice leading. `thor_proving_ground` is the exhaustive/scale harness whose
+measured output is recorded in
+[docs/THOR-PROVING-GROUND.md](docs/THOR-PROVING-GROUND.md).
 
 ## Testing
 
