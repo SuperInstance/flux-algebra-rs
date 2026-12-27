@@ -33,6 +33,7 @@
 //! assert!((et.frequency_of_midi(69) - 440.0).abs() < 1e-9);
 //! ```
 
+#![forbid(unsafe_code)]
 pub mod combinatorics;
 pub mod groups;
 pub mod rings;

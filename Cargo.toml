@@ -1,6 +1,6 @@
 [package]
 name = "flux-algebra"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2021"
 description = "Algebraic structures for music theory: HarmonicRing, PLR group, Tropical semiring, TuningField"
 license = "MIT"
